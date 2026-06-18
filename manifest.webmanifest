@@ -1,0 +1,19 @@
+{
+  "name": "课题组报销记账",
+  "short_name": "报销记账",
+  "description": "记录 1500 元课题组提前报销的每笔花费和 PDF 发票。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#f5f5f7",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

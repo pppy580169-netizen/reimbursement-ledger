@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f5f7" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="报销记账" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>课题组报销记账</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="summary-panel" aria-label="报销概览">
+        <div class="title-row">
+          <div>
+            <p class="eyebrow">课题组提前报销</p>
+            <h1>1500 元记账</h1>
+          </div>
+          <button class="icon-button" id="resetButton" type="button" aria-label="清空所有记录" title="清空所有记录">
+            <span aria-hidden="true">⌫</span>
+          </button>
+        </div>
+
+        <div class="amount-grid">
+          <div>
+            <span>已花费</span>
+            <strong id="spentAmount">¥0.00</strong>
+          </div>
+          <div>
+            <span>剩余额度</span>
+            <strong id="remainingAmount">¥1500.00</strong>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </section>
+
+      <section class="entry-panel" aria-label="新增花费">
+        <form id="expenseForm">
+          <div class="field">
+            <label for="expenseName">花费名称</label>
+            <input id="expenseName" name="name" type="text" placeholder="例如：实验耗材" autocomplete="off" required />
+          </div>
+
+          <div class="field">
+            <label for="expenseAmount">费用</label>
+            <div class="money-input">
+              <span>¥</span>
+              <input id="expenseAmount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="invoiceFile">PDF 发票</label>
+            <label class="upload-zone" for="invoiceFile">
+              <input id="invoiceFile" name="invoice" type="file" accept="application/pdf,.pdf" />
+              <span id="invoiceLabel">点按上传 PDF 发票</span>
+            </label>
+          </div>
+
+          <button class="primary-button" type="submit">记录这笔花费</button>
+        </form>
+      </section>
+
+      <section class="list-panel" aria-label="花费列表">
+        <div class="section-heading">
+          <h2>花费明细</h2>
+          <span id="entryCount">0 笔</span>
+        </div>
+        <div class="empty-state" id="emptyState">
+          <strong>还没有记录</strong>
+          <span>新增花费后会在这里显示，发票会和对应记录保存在一起。</span>
+        </div>
+        <ul class="expense-list" id="expenseList"></ul>
+      </section>
+    </main>
+
+    <template id="expenseTemplate">
+      <li class="expense-item">
+        <div class="expense-main">
+          <div>
+            <strong class="expense-name"></strong>
+            <span class="expense-meta"></span>
+          </div>
+          <strong class="expense-amount"></strong>
+        </div>
+        <div class="expense-actions">
+          <button class="secondary-button invoice-button" type="button">查看发票</button>
+          <button class="danger-button delete-button" type="button">删除</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
